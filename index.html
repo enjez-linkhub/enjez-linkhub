@@ -3,25 +3,50 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رابطك | ENJEZ LINKHUB</title>
 <meta name="theme-color" content="#7546a8">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#f8f3ff,#eee6fa);color:#30213f;display:flex;justify-content:center;align-items:center;padding:22px}
-.page{width:100%;max-width:440px;background:white;border-radius:26px;padding:30px 23px;box-shadow:0 15px 50px #50306b18;text-align:center}
-.avatar{width:105px;height:105px;border-radius:50%;object-fit:cover;margin:5px auto 17px;border:4px solid #eee4fa;display:none}
+body{
+ margin:0;min-height:100vh;font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#f8f3ff,#eee6fa);
+ color:#30213f;display:flex;justify-content:center;
+ align-items:center;padding:22px
+}
+.page{
+ width:100%;max-width:440px;background:white;
+ border-radius:26px;padding:30px 23px;
+ box-shadow:0 15px 50px #50306b18;text-align:center
+}
+.avatar{
+ width:105px;height:105px;border-radius:50%;
+ object-fit:cover;margin:5px auto 17px;
+ border:4px solid #eee4fa;display:none
+}
 h1{font-size:25px;margin:8px 0;color:#694093}
-.bio{font-size:15px;line-height:1.8;color:#777;margin:10px 0 24px}
+.bio{font-size:15px;line-height:1.8;color:#777;margin:10px 0 24px;white-space:pre-line}
 .links{display:grid;gap:12px}
-.link{display:flex;align-items:center;gap:13px;text-decoration:none;background:#f7f3fb;color:#48335d;padding:15px 17px;border-radius:14px;font-weight:bold;transition:.2s}
-.link:hover{transform:translateY(-2px);background:#eee4fa}
-.icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:white;font-size:19px}
-.footer{border-top:1px solid #eee;margin-top:28px;padding-top:17px;font-size:12px;color:#967fa9;line-height:1.8}
+.link{
+ display:flex;align-items:center;gap:13px;
+ text-decoration:none;background:#f7f3fb;color:#48335d;
+ padding:15px 17px;border-radius:14px;font-weight:bold
+}
+.link:hover{background:#eee4fa}
+.icon{
+ width:32px;height:32px;display:grid;place-items:center;
+ border-radius:10px;background:white;font-size:19px
+}
+.footer{
+ border-top:1px solid #eee;margin-top:28px;padding-top:17px;
+ font-size:12px;color:#967fa9;line-height:1.8
+}
 .footer a{color:#7546a8;text-decoration:none;font-weight:bold}
 .status{color:#806b91;padding:30px 0}
 .black{background:#171717;color:white}
 .black h1{color:white}
+.black .bio{color:#ddd}
 .black .link{background:#292929;color:white}
 .black .icon{background:#444}
 .pink{background:#fff6fa}
@@ -29,202 +54,143 @@ h1{font-size:25px;margin:8px 0;color:#694093}
 .pink .link{background:#fff0f6;color:#874563}
 </style>
 </head>
+
 <body>
 <main class="page" id="page">
-  <div class="status" id="status">جارٍ تحميل الصفحة...</div>
-  <img class="avatar" id="avatar" alt="الصورة الشخصية">
-  <h1 id="name"></h1>
-  <p class="bio" id="bio"></p>
-  <div class="links" id="links"></div>
-  <footer class="footer">
-    صُنع بكل فخر بواسطة<br>
-    <a href="https://mdontdo.blogspot.com/" target="_blank" rel="noopener">ENJEZ | أنجز</a>
-    <br>© 2026 ENJEZ. جميع الحقوق محفوظة.
-  </footer>
+ <div class="status" id="status">جارٍ تحميل الصفحة...</div>
+ <img class="avatar" id="avatar" alt="الصورة الشخصية">
+ <h1 id="name"></h1>
+ <p class="bio" id="bio"></p>
+ <div class="links" id="links"></div>
+
+ <footer class="footer">
+  صُنع بكل فخر بواسطة<br>
+  <a href="https://mdontdo.blogspot.com/" target="_blank" rel="noopener">
+   ENJEZ | أنجز
+  </a>
+  <br>© 2026 ENJEZ. جميع الحقوق محفوظة.
+ </footer>
 </main>
+
 <script>
 (function(){
- const API="https://script.google.com/macros/s/AKfycbxF8DqOLdew-1hxECSj4-hH6K_wRC85gB__XgPc62XeeGmBNZ64b5XtnPZN3AsNa1KqZw/exec";
- const id=new URLSearchParams(location.search).get("id");
- const status=document.getElementById("status");
- const icons=[
-  ["instagram","📸"],["tiktok","♪"],["snapchat","👻"],
-  ["whatsapp","💬"],["youtube","▶️"],["facebook","f"],
-  ["linkedin","in"],["twitter","𝕏"],["x","𝕏"],
-  ["telegram","➤"],["website","🌐"],["موقع","🌐"],
-  ["متجر","🛍️"],["بريد","✉️"]
- ];
- function iconFor(label){
-  const s=label.toLowerCase();
-  const found=icons.find(x=>s.includes(x[0]));
-  return found?found[1]:"🔗";
+
+ const API = "https://script.google.com/macros/s/AKfycbxF8DqOLdew-1hxECSj4-hH6K_wRC85gB__XgPc62XeeGmBNZ64b5XtnPZN3AsNa1KqZw/exec";
+
+ const params = new URLSearchParams(window.location.search);
+ const id = params.get("id");
+
+ const status = document.getElementById("status");
+ const page = document.getElementById("page");
+
+ if (!id) {
+   status.textContent = "رابط الصفحة غير مكتمل.";
+   return;
  }
- function load(){
-  if(!id){status.textContent="رابط الصفحة غير مكتمل.";return;}
-  const callback="enj"+Math.random().toString(36).slice(2);
-  const script=document.createElement("script");
-  const timer=setTimeout(()=>{
-   delete window[callback];script.remove();
-   status.textContent="تعذر تحميل الصفحة. حاولي مرة أخرى.";
-  },20000);
-  window[callback]=function(result){
-   clearTimeout(timer);delete window[callback];script.remove();
-   if(!result.success){status.textContent=result.error||"الصفحة غير موجودة.";return;}
-   const p=result.page;
-   document.getElementById("page").classList.add(p.theme==="black"?"black":p.theme==="pink"?"pink":"");
-   document.getElementById("name").textContent=p.name||"";
-   document.getElementById("bio").textContent=p.bio||"";
-   if(p.avatar){
-    const img=document.getElementById("avatar");
-    img.src=p.avatar;img.style.display="block";
-    img.onerror=()=>img.style.display="none";
+
+ const callback = "enjez_" + Date.now();
+
+ const icons = [
+  ["instagram","📸"],
+  ["tiktok","♪"],
+  ["snapchat","👻"],
+  ["whatsapp","💬"],
+  ["youtube","▶️"],
+  ["facebook","f"],
+  ["linkedin","in"],
+  ["twitter","𝕏"],
+  ["telegram","➤"],
+  ["website","🌐"],
+  ["موقع","🌐"],
+  ["متجر","🛍️"],
+  ["بريد","✉️"]
+ ];
+
+ function showError(message){
+   status.textContent = message;
+ }
+
+ window[callback] = function(result){
+
+   if (!result || !result.success || !result.page) {
+     showError(result && result.error ? result.error : "الصفحة غير موجودة.");
+     return;
    }
-   const list=document.getElementById("links");
-   (p.links||[]).forEach(item=>{
-    if(!item.label||!item.url)return;
-    try{
-     const u=new URL(item.url);
-     if(!["http:","https:"].includes(u.protocol))return;
-    }catch(e){return;}
-    const a=document.createElement("a");
-    a.className="link";a.href=item.url;
-    a.target="_blank";a.rel="noopener noreferrer";
-    const ic=document.createElement("span");
-    ic.className="icon";ic.textContent=iconFor(item.label);
-    const text=document.createElement("span");
-    text.textContent=item.label;
-    a.append(ic,text);list.appendChild(a);
+
+   const p = result.page;
+
+   if (p.theme === "black") page.classList.add("black");
+   if (p.theme === "pink") page.classList.add("pink");
+
+   document.getElementById("name").textContent = p.name || "";
+   document.getElementById("bio").textContent = p.bio || "";
+
+   if (p.avatar) {
+     const img = document.getElementById("avatar");
+     img.src = p.avatar;
+     img.style.display = "block";
+     img.onerror = function(){ img.style.display = "none"; };
+   }
+
+   const list = document.getElementById("links");
+
+   (p.links || []).forEach(function(item){
+
+     if (!item.label || !item.url) return;
+
+     let url;
+     try {
+       url = new URL(item.url);
+       if (url.protocol !== "https:" && url.protocol !== "http:") return;
+     } catch(e) {
+       return;
+     }
+
+     const a = document.createElement("a");
+     a.className = "link";
+     a.href = url.href;
+     a.target = "_blank";
+     a.rel = "noopener noreferrer";
+
+     const label = item.label.toLowerCase();
+     const found = icons.find(function(x){
+       return label.includes(x[0]);
+     });
+
+     const icon = document.createElement("span");
+     icon.className = "icon";
+     icon.textContent = found ? found[1] : "🔗";
+
+     const text = document.createElement("span");
+     text.textContent = item.label;
+
+     a.appendChild(icon);
+     a.appendChild(text);
+     list.appendChild(a);
    });
+
    status.remove();
-  };
-  
-<script>
-(function () {
-  const API = "https://script.google.com/macros/s/AKfycbxF8DqOLdew-1hxECSj4-hH6K_wRC85gB__XgPc62XeeGmBNZ64b5XtnPZN3AsNa1KqZw/exec";
-  const id = new URLSearchParams(location.search).get("id");
+ };
 
-  const status = document.getElementById("status");
-  const page = document.getElementById("page");
+ const script = document.createElement("script");
 
-  if (!id) {
-    status.textContent = "رابط الصفحة غير مكتمل.";
-    return;
-  }
+ script.src = API +
+   "?action=get&id=" + encodeURIComponent(id) +
+   "&callback=" + encodeURIComponent(callback) +
+   "&_=" + Date.now();
 
-  const callback = "enjezCallback";
+ script.onerror = function(){
+   showError("تعذر الاتصال بالخدمة. حاولي مرة أخرى.");
+ };
 
-  let finished = false;
+ document.body.appendChild(script);
 
-  function showError(message) {
-    if (finished) return;
-    finished = true;
-    status.textContent = message;
-  }
+ setTimeout(function(){
+   if (document.getElementById("status")) {
+     showError("انتهت مهلة تحميل البيانات. أعيدي المحاولة.");
+   }
+ }, 20000);
 
-  window[callback] = function (result) {
-    if (finished) return;
-    finished = true;
-
-    if (!result || !result.success || !result.page) {
-      status.textContent =
-        (result && result.error) || "لم يتم العثور على الصفحة.";
-      return;
-    }
-
-    const p = result.page;
-
-    page.classList.add(
-      p.theme === "black" ? "black" :
-      p.theme === "pink" ? "pink" : ""
-    );
-
-    document.getElementById("name").textContent = p.name || "";
-    document.getElementById("bio").textContent = p.bio || "";
-
-    if (p.avatar) {
-      const img = document.getElementById("avatar");
-      img.src = p.avatar;
-      img.style.display = "block";
-      img.onerror = function () {
-        img.style.display = "none";
-      };
-    }
-
-    const icons = [
-      ["instagram", "📸"],
-      ["tiktok", "♪"],
-      ["snapchat", "👻"],
-      ["whatsapp", "💬"],
-      ["youtube", "▶️"],
-      ["facebook", "f"],
-      ["linkedin", "in"],
-      ["twitter", "𝕏"],
-      ["telegram", "➤"],
-      ["website", "🌐"],
-      ["موقع", "🌐"],
-      ["متجر", "🛍️"],
-      ["بريد", "✉️"]
-    ];
-
-    const list = document.getElementById("links");
-
-    (p.links || []).forEach(function (item) {
-      if (!item.label || !item.url) return;
-
-      let url;
-      try {
-        url = new URL(item.url);
-        if (!["http:", "https:"].includes(url.protocol)) return;
-      } catch (e) {
-        return;
-      }
-
-      const a = document.createElement("a");
-      a.className = "link";
-      a.href = url.href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-
-      const label = item.label.toLowerCase();
-      const found = icons.find(function (x) {
-        return label.includes(x[0]);
-      });
-
-      const icon = document.createElement("span");
-      icon.className = "icon";
-      icon.textContent = found ? found[1] : "🔗";
-
-      const text = document.createElement("span");
-      text.textContent = item.label;
-
-      a.appendChild(icon);
-      a.appendChild(text);
-      list.appendChild(a);
-    });
-
-    status.remove();
-  };
-
-  const script = document.createElement("script");
-  script.async = true;
-
-  script.src =
-    API +
-    "?action=get&id=" + encodeURIComponent(id) +
-    "&callback=" + encodeURIComponent(callback) +
-    "&_=" + Date.now();
-
-  script.onerror = function () {
-    showError("تعذر الاتصال بخدمة البيانات. حاولي مرة أخرى.");
-  };
-
-  document.body.appendChild(script);
-
-  setTimeout(function () {
-    if (!finished) {
-      showError("انتهت مهلة تحميل البيانات. أعيدي تحميل الصفحة.");
-    }
-  }, 15000);
 })();
 </script>
 
