@@ -97,7 +97,7 @@ h1{font-size:25px;margin:8px 0;color:#694093}
    });
    status.remove();
   };
-  script.src=API+"?action=get&id="+encodeURIComponent(id)+"&callback="+callback;
+  script.src=API+"?action=get&id="+encodeURIComponent(id)+"&callback="+callback+"&_="+Date.now();
   script.onerror=()=>{clearTimeout(timer);status.textContent="تعذر الاتصال بالخدمة.";};
   document.body.appendChild(script);
  }
